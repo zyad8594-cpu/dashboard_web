@@ -1,0 +1,304 @@
+/************ Root ************/
+:root {
+    --background: #ebf0f9;
+    --primary: white;
+    --secondry: #002a70;
+    --third: #e9e9e9;
+    --widthSide: 185px;
+    --heightTop: 65px;
+}
+/************ Fonts ************/
+@font-face {
+    font-family: 'Cairo';
+    src: url('../fonts/');
+}
+/************ Scroll ************/
+::-webkit-scrollbar {
+    width: 5px;
+}
+::-webkit-scrollbar-thumb {
+    background-color: var(--secondry);
+    border-radius: 10px;
+}
+/************ Global ************/
+* {
+    box-sizing: border-box;
+}
+body {
+    background-color: var(--background);
+}
+ul {
+    list-style: none;
+}
+a {
+    text-decoration: none;
+}
+body, ul, p {
+    margin: 0;
+    padding: 0;
+}
+/************ Topbar ************/
+.warpper .topbar {
+    width: 100%;
+    height: var(--heightTop);
+    background-color: var(--primary);
+    padding: 0 10px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    box-shadow: 0 0 10px var(--third);
+    z-index: 9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+/************ Title ************/
+.warpper .topbar .title {
+    display: flex;
+    align-items: center;
+}
+.warpper .topbar .title i {
+    font-size: 30px;
+    color: var(--secondry);
+    cursor: pointer;
+}
+/************ Actions ************/
+.warpper .topbar .actions {
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
+}
+.warpper .topbar .actions i {
+    font-size: 22px;
+    color: var(--secondry);
+    display: inline-block;
+    margin: 0 10px;
+    cursor: pointer;
+}
+/************ User Area ************/
+.warpper .topbar .actions .user-area {
+    position: relative;
+}
+.warpper .topbar .actions .user-area div {
+    position: absolute;
+    top: calc(var(--heightTop) - 18px);
+    right: 0;
+    background-color: var(--third);
+    width: 150px;
+    text-align: center;
+    padding: 5px;
+    border-radius: 0 0 10px 10px;
+    display: none;
+}
+.warpper .topbar .actions .user-area div::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: 13px;
+    border-width: 10px;
+    border-style: solid;
+    border-color: transparent transparent var(--third) transparent;
+}
+.warpper .topbar .actions .user-area div a {
+    display: block;
+    padding: 5px;
+    color: var(--secondry);
+    font-size: 17px;
+    font-weight: bold;
+    border-radius: 5px;
+}
+.warpper .topbar .actions .user-area div a:hover {
+    background-color: var(--secondry);
+    color: var(--background);
+}
+/************ Notifications ************/
+.warpper .topbar .actions .notifications > span {
+    position: absolute;
+    top: -10px;
+    left: 0;
+    color: var(--secondry);
+    background-color: var(--third);
+    width: 20px;
+    font-size: 15px;
+    padding: 0;
+    border-radius: 5px;
+    text-align: center;
+    display: none;
+}
+.warpper .topbar .actions .notifications > div {
+    background-color: var(--third);
+    width: 300px;
+    padding: 5px;
+    border-radius: 0 0 10px 10px;
+    position: absolute;
+    top: calc(var(--heightTop) - 18px);
+    right: 20px;
+    text-align: center;
+    display: none;
+}
+.warpper .topbar .actions .notifications > div::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: 42px;
+    border-width: 10px;
+    border-style: solid;
+    border-color: transparent transparent var(--third) transparent;
+}
+.warpper .topbar .actions .notifications > div > span {
+    color: var(--secondry);
+    font-size: 17px;
+}
+/************ Sidebar ************/
+.warpper .sidebar {
+    height: calc(100vh - var(--heightTop));
+    background-color: var(--primary);
+    padding: 0 10px;
+    position: fixed;
+    top: var(--heightTop);
+    padding: 10px;
+    overflow: hidden;
+    overflow-y: auto;
+    left: calc(-1 * var(--widthSide));
+    z-index: 8;
+}
+@media (min-width: 768px) {
+    .warpper .sidebar {
+        left: 0;
+        width: var(--heightTop);
+    }
+}
+@media (min-width: 1200px) {
+    .warpper .sidebar {
+        width: var(--widthSide);
+    }
+}
+/************ Menu ************/
+.warpper .sidebar .menu {
+    text-align: left;
+}
+.warpper .sidebar .menu li {
+    margin-bottom: 5px;
+}
+.warpper .sidebar .menu li a {
+    padding: 10px;
+    display: inline-block;
+    width: 100%;
+    border-radius: 5px;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--secondry);
+}
+.warpper .sidebar .menu li a.active,
+.warpper .sidebar .menu li a:hover {
+    background-color: var(--secondry);
+    color: var(--primary);
+}
+@media (min-width: 768px) {
+    .warpper .sidebar .menu li a span {
+        display: none;
+    }
+}
+@media (min-width: 1200px) {
+    .warpper .sidebar .menu li a span {
+        display: inline-block;
+    }
+}
+/************ Content ************/
+.warpper .content {
+    position: relative;
+    top: var(--heightTop);
+    left: 0;
+    padding: 0 10px 10px;
+    z-index: 7;
+}
+@media (min-width: 768px) {
+    .warpper .content {
+        left: var(--heightTop);
+        width: calc(100% - var(--heightTop));
+    }
+}
+@media (min-width: 1200px) {
+    .warpper .content {
+        left: var(--widthSide);
+        width: calc(100% - var(--widthSide));
+    }
+}
+/************ Navbar ************/
+.warpper .content .navbar {
+    width: 100%;
+    padding: 10px 0;
+    margin: 0;
+    border-bottom: 2px solid var(--primary);
+    margin-bottom: 10px;
+}
+.warpper .content .navbar .navbar-brand {
+    color: var(--secondry);
+    font-weight: bold;
+    font-size: 20px;
+    padding: 0;
+    margin: 0;
+}
+.warpper .content .navbar .navbar-nav .nav-item {
+    margin-left: 5px;
+}
+@media (max-width: 991px) {
+    .warpper .content .navbar .navbar-nav .nav-item {
+        margin-top: 10px;
+    }
+}
+.warpper .content .navbar .navbar-nav .nav-item .nav-link {
+    display: block;
+    width: 100%;
+    padding: 3px;
+    color: var(--primary);
+}
+/************ Mini Warpper ************/
+.mini-warpper .sidebar {
+    left: 0;
+}
+@media (min-width: 768px) {
+    .mini-warpper .sidebar {
+        width: var(--widthSide);
+    }
+    .mini-warpper .sidebar .menu li a span {
+        display: inline-block;
+    }
+}
+@media (min-width: 1200px) {
+    .mini-warpper .sidebar {
+        width: var(--heightTop);
+    }
+    .mini-warpper .sidebar .menu li a span {
+        display: none;
+    }
+    .mini-warpper .content {
+        width: calc(100% - var(--heightTop));
+        left: var(--heightTop);
+    }
+}
+/************ Boards ************/
+.boards .board {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--secondry);
+    border-radius: 5px;
+    padding: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.boards .board div:last-of-type {
+    background-color: var(--primary);
+    border-radius: 50%;
+    padding: 10px;
+}
+.boards .board p,
+.boards .board span {
+    font-size: 17px;
+    color: var(--primary);
+}
+.boards .board i {
+    font-size: 20px;
+    color: var(--secondry);
+}
